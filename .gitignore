@@ -62,7 +62,10 @@ vs_hands_test/Project1/x64/
 debug_crops/
 debug_crops2/
 docx_image_extract_final/
+docx_image_extract_polished/
+docx_image_extract_polished_clean/
 report_render/
+qa_render_final/
 __pycache__/
 *.pyc
 ~$*
@@ -72,6 +75,7 @@ lecture_v4.pdf
 案例-手写数字识别-讲义6.0.pdf
 手写数字识别FPGA实验报告_初稿.docx
 手写数字识别FPGA实验报告_最终版.docx
+final_report_before_media_cleanup.docx
 
 # Generated runtime memory dumps
 vivado_video_top_*.mem
