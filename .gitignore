@@ -63,10 +63,14 @@ debug_crops/
 debug_crops2/
 docx_image_extract_final/
 docx_image_extract_final_clean/
+docx_image_extract_final_readonly/
 docx_image_extract_polished/
 docx_image_extract_polished_clean/
+docx_image_extract_submit_final/
 report_render/
 qa_render_final/
+qa_render_final_rerun/
+qa_render_final_target/
 __pycache__/
 *.pyc
 ~$*
@@ -77,6 +81,7 @@ lecture_v4.pdf
 手写数字识别FPGA实验报告_初稿.docx
 手写数字识别FPGA实验报告_最终版.docx
 final_report_before_media_cleanup.docx
+final_report_media_clean_tmp.docx
 
 # Generated runtime memory dumps
 vivado_video_top_*.mem
