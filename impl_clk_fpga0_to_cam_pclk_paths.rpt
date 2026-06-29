@@ -1,0 +1,1128 @@
+Copyright 1986-2017 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2017.4 (win64) Build 2086221 Fri Dec 15 20:55:39 MST 2017
+| Date         : Sat Jun 27 05:27:36 2026
+| Host         : LAPTOP-SQ1PBBIP running 64-bit major release  (build 9200)
+| Command      : report_timing -from [get_clocks clk_fpga_0] -to [get_clocks cam_pclk] -max_paths 20 -nworst 20 -file D:/Download/expreience/hls_test/impl_clk_fpga0_to_cam_pclk_paths.rpt
+| Design       : system_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.11 2014-09-11
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[0]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[0]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[0]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[0]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[0]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[0]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[0]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[0]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[10]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[10]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[10]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[10]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[10]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[10]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[10]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[10]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[11]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[11]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[11]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[11]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[11]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[11]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[11]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[11]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[1]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[1]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[1]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[1]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[1]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[1]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[1]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[1]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[2]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[2]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[2]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[2]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[2]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[2]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[2]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[2]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[3]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[3]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[3]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[3]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[3]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[3]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[3]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[3]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[4]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[4]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[4]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[4]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[4]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[4]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[4]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[4]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[9]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[9]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[9]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[9]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.138ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[9]/R
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        6.804ns  (logic 0.518ns (7.613%)  route 6.286ns (92.387%))
+  Logic Levels:           0  
+  Clock Path Skew:        2.944ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.975ns = ( 796.375 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          6.286   799.835    system_i/v_vid_in_axi4s_0/inst/vid_io_in_reset
+    SLICE_X86Y39         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[9]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.558   796.375    system_i/v_vid_in_axi4s_0/inst/vid_io_in_clk
+    SLICE_X86Y39         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[9]/C
+                         clock pessimism              0.000   796.375    
+                         clock uncertainty           -0.154   796.221    
+    SLICE_X86Y39         FDRE (Setup_fdre_C_R)       -0.524   795.697    system_i/v_vid_in_axi4s_0/inst/fifo_overflow_from_coupler_cnt_reg[9]
+  -------------------------------------------------------------------
+                         required time                        795.697    
+                         arrival time                        -799.835    
+  -------------------------------------------------------------------
+                         slack                                 -4.138    
+
+Slack (VIOLATED) :        -4.038ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        7.260ns  (logic 1.014ns (13.968%)  route 6.246ns (86.032%))
+  Logic Levels:           4  (LUT4=1 LUT6=3)
+  Clock Path Skew:        2.945ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.976ns = ( 796.376 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          2.874   796.423    system_i/v_vid_in_axi4s_0/inst/FORMATTER_INST/vid_io_in_reset
+    SLICE_X87Y40         LUT6 (Prop_lut6_I2_O)        0.124   796.547 r  system_i/v_vid_in_axi4s_0/inst/FORMATTER_INST/gnuram_async_fifo.xpm_fifo_base_inst_i_2/O
+                         net (fo=7, routed)           1.692   798.239    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/wr_en
+    SLICE_X88Y41         LUT4 (Prop_lut4_I1_O)        0.124   798.363 r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_sdpram.xpm_memory_base_inst_i_1/O
+                         net (fo=39, routed)          0.939   799.302    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/gen_pf_ic_rc.gen_full_rst_val.ram_full_i_reg_0
+    SLICE_X88Y42         LUT6 (Prop_lut6_I3_O)        0.124   799.426 r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_2__0/O
+                         net (fo=2, routed)           0.740   800.167    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_2__0_n_0
+    SLICE_X88Y41         LUT6 (Prop_lut6_I2_O)        0.124   800.291 r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_1__0/O
+                         net (fo=1, routed)           0.000   800.291    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_1__0_n_0
+    SLICE_X88Y41         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.559   796.376    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/wr_clk
+    SLICE_X88Y41         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/C
+                         clock pessimism              0.000   796.376    
+                         clock uncertainty           -0.154   796.222    
+    SLICE_X88Y41         FDRE (Setup_fdre_C_D)        0.031   796.253    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]
+  -------------------------------------------------------------------
+                         required time                        796.253    
+                         arrival time                        -800.291    
+  -------------------------------------------------------------------
+                         slack                                 -4.038    
+
+Slack (VIOLATED) :        -4.038ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        7.260ns  (logic 1.014ns (13.968%)  route 6.246ns (86.032%))
+  Logic Levels:           4  (LUT4=1 LUT6=3)
+  Clock Path Skew:        2.945ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.976ns = ( 796.376 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          2.874   796.423    system_i/v_vid_in_axi4s_0/inst/FORMATTER_INST/vid_io_in_reset
+    SLICE_X87Y40         LUT6 (Prop_lut6_I2_O)        0.124   796.547 f  system_i/v_vid_in_axi4s_0/inst/FORMATTER_INST/gnuram_async_fifo.xpm_fifo_base_inst_i_2/O
+                         net (fo=7, routed)           1.692   798.239    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/wr_en
+    SLICE_X88Y41         LUT4 (Prop_lut4_I1_O)        0.124   798.363 f  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_sdpram.xpm_memory_base_inst_i_1/O
+                         net (fo=39, routed)          0.939   799.302    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/gen_pf_ic_rc.gen_full_rst_val.ram_full_i_reg_0
+    SLICE_X88Y42         LUT6 (Prop_lut6_I3_O)        0.124   799.426 f  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_2__0/O
+                         net (fo=2, routed)           0.740   800.167    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_2__0_n_0
+    SLICE_X88Y41         LUT6 (Prop_lut6_I2_O)        0.124   800.291 r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_1__0/O
+                         net (fo=1, routed)           0.000   800.291    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_1__0_n_0
+    SLICE_X88Y41         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.559   796.376    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/wr_clk
+    SLICE_X88Y41         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/C
+                         clock pessimism              0.000   796.376    
+                         clock uncertainty           -0.154   796.222    
+    SLICE_X88Y41         FDRE (Setup_fdre_C_D)        0.031   796.253    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]
+  -------------------------------------------------------------------
+                         required time                        796.253    
+                         arrival time                        -800.291    
+  -------------------------------------------------------------------
+                         slack                                 -4.038    
+
+Slack (VIOLATED) :        -4.038ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        7.260ns  (logic 1.014ns (13.968%)  route 6.246ns (86.032%))
+  Logic Levels:           4  (LUT4=1 LUT6=3)
+  Clock Path Skew:        2.945ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.976ns = ( 796.376 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 f  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          2.874   796.423    system_i/v_vid_in_axi4s_0/inst/FORMATTER_INST/vid_io_in_reset
+    SLICE_X87Y40         LUT6 (Prop_lut6_I2_O)        0.124   796.547 r  system_i/v_vid_in_axi4s_0/inst/FORMATTER_INST/gnuram_async_fifo.xpm_fifo_base_inst_i_2/O
+                         net (fo=7, routed)           1.692   798.239    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/wr_en
+    SLICE_X88Y41         LUT4 (Prop_lut4_I1_O)        0.124   798.363 r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_sdpram.xpm_memory_base_inst_i_1/O
+                         net (fo=39, routed)          0.939   799.302    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/gen_pf_ic_rc.gen_full_rst_val.ram_full_i_reg_0
+    SLICE_X88Y42         LUT6 (Prop_lut6_I3_O)        0.124   799.426 r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_2__0/O
+                         net (fo=2, routed)           0.740   800.167    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_2__0_n_0
+    SLICE_X88Y41         LUT6 (Prop_lut6_I2_O)        0.124   800.291 f  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_1__0/O
+                         net (fo=1, routed)           0.000   800.291    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_1__0_n_0
+    SLICE_X88Y41         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.559   796.376    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/wr_clk
+    SLICE_X88Y41         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/C
+                         clock pessimism              0.000   796.376    
+                         clock uncertainty           -0.154   796.222    
+    SLICE_X88Y41         FDRE (Setup_fdre_C_D)        0.031   796.253    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]
+  -------------------------------------------------------------------
+                         required time                        796.253    
+                         arrival time                        -800.291    
+  -------------------------------------------------------------------
+                         slack                                 -4.038    
+
+Slack (VIOLATED) :        -4.038ns  (required time - arrival time)
+  Source:                 system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by cam_pclk  {rise@0.000ns fall@20.800ns period=41.600ns})
+  Path Group:             cam_pclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.400ns  (cam_pclk rise@790.400ns - clk_fpga_0 rise@790.000ns)
+  Data Path Delay:        7.260ns  (logic 1.014ns (13.968%)  route 6.246ns (86.032%))
+  Logic Levels:           4  (LUT4=1 LUT6=3)
+  Clock Path Skew:        2.945ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.976ns = ( 796.376 - 790.400 ) 
+    Source Clock Delay      (SCD):    3.031ns = ( 793.031 - 790.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                    790.000   790.000 r  
+    PS7_X0Y0             PS7                          0.000   790.000 r  system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193   791.193    system_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101   791.294 r  system_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=12920, routed)       1.737   793.031    system_i/rst_ps7_0_100M/U0/slowest_sync_clk
+    SLICE_X86Y40         FDRE                                         r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X86Y40         FDRE (Prop_fdre_C_Q)         0.518   793.549 r  system_i/rst_ps7_0_100M/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=31, routed)          2.874   796.423    system_i/v_vid_in_axi4s_0/inst/FORMATTER_INST/vid_io_in_reset
+    SLICE_X87Y40         LUT6 (Prop_lut6_I2_O)        0.124   796.547 f  system_i/v_vid_in_axi4s_0/inst/FORMATTER_INST/gnuram_async_fifo.xpm_fifo_base_inst_i_2/O
+                         net (fo=7, routed)           1.692   798.239    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/wr_en
+    SLICE_X88Y41         LUT4 (Prop_lut4_I1_O)        0.124   798.363 f  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_sdpram.xpm_memory_base_inst_i_1/O
+                         net (fo=39, routed)          0.939   799.302    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/gen_pf_ic_rc.gen_full_rst_val.ram_full_i_reg_0
+    SLICE_X88Y42         LUT6 (Prop_lut6_I3_O)        0.124   799.426 f  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_2__0/O
+                         net (fo=2, routed)           0.740   800.167    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_2__0_n_0
+    SLICE_X88Y41         LUT6 (Prop_lut6_I2_O)        0.124   800.291 f  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_1__0/O
+                         net (fo=1, routed)           0.000   800.291    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i[9]_i_1__0_n_0
+    SLICE_X88Y41         FDRE                                         f  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock cam_pclk rise edge)
+                                                    790.400   790.400 r  
+    Y14                                               0.000   790.400 r  cmos_pclk (IN)
+                         net (fo=0)                   0.000   790.400    cmos_pclk
+    Y14                  IBUF (Prop_ibuf_I_O)         1.517   791.917 r  cmos_pclk_IBUF_inst/O
+                         net (fo=1, routed)           2.809   794.726    cmos_pclk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   794.817 r  cmos_pclk_IBUF_BUFG_inst/O
+                         net (fo=214, routed)         1.559   796.376    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/wr_clk
+    SLICE_X88Y41         FDRE                                         r  system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]/C
+                         clock pessimism              0.000   796.376    
+                         clock uncertainty           -0.154   796.222    
+    SLICE_X88Y41         FDRE (Setup_fdre_C_D)        0.031   796.253    system_i/v_vid_in_axi4s_0/inst/COUPLER_INST/generate_async_fifo.FIFO_INST/XPM_FIFO_ASYNC_INST/gnuram_async_fifo.xpm_fifo_base_inst/wrpp1_inst/count_value_i_reg[9]
+  -------------------------------------------------------------------
+                         required time                        796.253    
+                         arrival time                        -800.291    
+  -------------------------------------------------------------------
+                         slack                                 -4.038    
+
+
+
+

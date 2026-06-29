@@ -1,0 +1,80 @@
+# Build outputs
+build/
+cmake-build-*/
+out/
+x64/
+Debug/
+Release/
+*.exe
+*.pdb
+*.obj
+*.ilk
+*.idb
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+
+# Vivado / Vitis HLS generated state
+.Xil/
+*.jou
+*.log
+*.backup.jou
+*.backup.log
+*.str
+*.wdb
+*.pb
+*.ltx
+*.bit
+*.hwh
+*.xsa
+*.dcp
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+
+# Keep HLS source and scripts, ignore generated HLS work products
+hls/**/.apc/
+hls/**/.settings/
+hls/**/solution*/
+hls/**/*_csim/
+hls/**/csim_test/
+hls/**/digit_png_backup*/
+hls/hls_mnist_recognition/hls_mnist_recognition/
+hls/hls_mnist_recognition/hls_mnist_recognition_csim/
+hls/hls_mnist_recognition/hls_mnist_recognition_video/
+hls/hls_mnist_recognition/hls_mnist_recognition_video_csim/
+hls/**/vivado_hls.app
+hls/**/vivado_hls.log
+
+# Large datasets and regenerated model/output snapshots
+*.zip
+*.rar
+vs_hands_test/Project1/data/
+vs_hands_test/Project1/data.zip
+vs_hands_test/Project1/out/
+vs_hands_test/Project1/out_*/
+vs_hands_test/Project1/x64/
+
+# Local reports and generated scratch artifacts
+debug_crops/
+debug_crops2/
+docx_image_extract_final/
+report_render/
+__pycache__/
+*.pyc
+~$*
+
+# Third-party/course handouts and local report drafts
+lecture_v4.pdf
+案例-手写数字识别-讲义6.0.pdf
+手写数字识别FPGA实验报告_初稿.docx
+手写数字识别FPGA实验报告_最终版.docx
+
+# Generated runtime memory dumps
+vivado_video_top_*.mem
+
+# Large transient simulation output
+vivado_video_top_recognition_sim.log
