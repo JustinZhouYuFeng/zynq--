@@ -67,6 +67,7 @@ docx_image_extract_final_readonly/
 docx_image_extract_polished/
 docx_image_extract_polished_clean/
 docx_image_extract_submit_final/
+docx_image_extract_with_latest_board/
 report_render/
 qa_render_final/
 qa_render_final_rerun/
